@@ -5,7 +5,7 @@ description: FlexAttention-style authoring for linear attention and state-space 
 
 # {{ $frontmatter.title }}
 
-**FlexSSM** brings [FlexAttention](/posts/flex-bwd)-style authoring to **linear attention and state-space models (SSMs)**.
+**FlexSSM** brings FlexAttention-style authoring to **linear attention and state-space models (SSMs)**.
 
 It rests on a single observation: these variants look different on paper but share the *same* **chunkwise kernel backbone**. FlexSSM exposes that backbone as a dead-simple authoring surface — you write the recurrence as ordinary math on a state, and it compiles to a performant kernel (a validated PyTorch reference anywhere, or a fused Blackwell kernel).
 

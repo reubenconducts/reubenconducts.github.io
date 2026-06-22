@@ -42,7 +42,7 @@ Both compile to the same kernel. The sections below unpack each door and show ho
 
 ## Door 1 — traced `@recurrence`
 
-This is the primary, [FlexAttention](/posts/flex-bwd)-style surface. You write **one timestep** of the recurrence as a Python function on a symbolic state `S` and the per-token input vectors `q`, `k`, `v` (plus any coefficients):
+This is the primary, FlexAttention-style surface. You write **one timestep** of the recurrence as a Python function on a symbolic state `S` and the per-token input vectors `q`, `k`, `v` (plus any coefficients):
 
 ```python
 from flexssm.frontend import recurrence, decay, outer
