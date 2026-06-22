@@ -38,6 +38,11 @@ jobs:
       - name: Build with VitePress
         run: npm run docs:build
 
+      - name: Password-gate FlexSSM (speed bump)
+        run: npm run docs:protect
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

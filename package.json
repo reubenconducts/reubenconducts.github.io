@@ -6,6 +6,8 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
+    "docs:protect": "node scripts/protect-flexssm.mjs",
+    "docs:build:protected": "npm run docs:build && npm run docs:protect",
     "docs:preview": "vitepress preview docs"
   },
   "repository": {
@@ -24,6 +26,7 @@
     "@catppuccin/vitepress": "^0.1.2",
     "markdown-it-container": "^4.0.0",
     "markdown-it-mathjax3": "^4.3.2",
+    "staticrypt": "^3.5.4",
     "vitepress": "^1.6.4"
   }
 }

@@ -20,7 +20,7 @@
   --vp-line-height-base: 1.7;
 
   /* Code font slightly smaller than text */
-  --vp-code-font-size: 0.85em;
+  --vp-code-font-size: 0.78em;  /* mono x-height runs large next to the serif body — scaled down to match */
   --vp-code-line-height: 1.6;
 
   /* Code block backgrounds - darker lavender (override Catppuccin default) */
@@ -398,5 +398,41 @@
 
 .custom-block.details summary::-webkit-details-marker {
   display: none;
+}
+
+/* Move outline/TOC from right to left, keep body centered */
+@media (min-width: 1280px) {
+  .VPDoc .aside {
+    order: -1;
+    padding-left: 0;
+    padding-right: 32px;
+  }
+
+  /* Phantom right spacer mirrors the aside width so the body stays centered */
+  .VPDoc.has-aside .container::after {
+    content: '';
+    display: block;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    max-width: 256px;
+    order: 3;
+  }
+}
+
+/* FlexSSM docs section: it has a left nav sidebar, so the Tufte left-margin
+   outline above would crowd against it. Restore the conventional right-hand
+   "On this page" outline for /flexssm/ pages only (the body.flexssm-section
+   class is toggled by the route watcher in theme/index.ts). */
+@media (min-width: 1280px) {
+  body.flexssm-section .VPDoc .aside {
+    order: 2;
+    padding-left: 32px;
+    padding-right: 0;
+  }
+
+  body.flexssm-section .VPDoc.has-aside .container::after {
+    display: none;
+  }
 }
 

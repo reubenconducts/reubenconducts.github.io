@@ -2,6 +2,8 @@ import { defineConfig } from 'vitepress'
 import mathjax3 from 'markdown-it-mathjax3'
 import container from 'markdown-it-container'
 import { getMathJaxMacrosString, mathjaxMacros } from './mathjax-macros.mts'
+import ptxSidebar from './ptx-sidebar'
+import flexssmSidebar from './flexssm-sidebar'
 
 const customElements = [
   'mjx-container',
@@ -114,9 +116,14 @@ export default defineConfig({
         text: 'Reference',
         items: [
           { text: 'Glossary', link: '/glossary' },
-          { text: 'Resources', link: '/resources' }
+          { text: 'Resources', link: '/resources' },
+          { text: 'PTX ISA 9.2', link: '/ptx/' }
         ]
       },
+      // Open in a new tab so the click does a full page load instead of in-app
+      // SPA navigation — otherwise VitePress would render FlexSSM from its JS
+      // chunk and skip the StatiCrypt password prompt on the static HTML.
+      { text: 'FlexSSM', link: '/flexssm/', target: '_blank', rel: 'noopener' },
       { text: 'About', link: '/about' },
       { text: 'Music', link: '/music' },
       { text: 'Math',  link: '/math'  },
@@ -125,6 +132,11 @@ export default defineConfig({
     outline: {
       level: [2, 4],
       label: 'On this page'
+    },
+
+    sidebar: {
+      '/ptx/': ptxSidebar,
+      '/flexssm/': flexssmSidebar
     },
 
     socialLinks: [

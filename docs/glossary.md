@@ -51,6 +51,16 @@ This glossary is under construction.
 ## Tensor Core Memory
 
 ::: details `UTCHMMA`
+::: code-group
+```python
+cutlass.cute.nvgpu.tcgen05.MmaMXF4NVF4Op()
+```
+```ptx
+blah blah blah
+```
+```sass
+blah blah blah
+```
 :::
 
 ::: details `UTCBAR`
