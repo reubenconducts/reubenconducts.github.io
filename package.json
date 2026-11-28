@@ -24,6 +24,7 @@
   "homepage": "https://github.com/reubenconducts/reubenconducts.github.io#readme",
   "devDependencies": {
     "@catppuccin/vitepress": "^0.1.2",
+    "@fontsource/maple-mono": "^5.3.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-mathjax3": "^4.3.2",
     "staticrypt": "^3.5.4",

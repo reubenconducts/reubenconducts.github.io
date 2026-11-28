@@ -1,4 +1,9 @@
-import DefaultTheme from 'vitepress/theme'
+// theme-without-fonts: skip the default theme's Inter, which this site doesn't use
+import DefaultTheme from 'vitepress/theme-without-fonts'
+import '@fontsource/maple-mono/400.css'
+import '@fontsource/maple-mono/400-italic.css'
+import '@fontsource/maple-mono/600.css'
+import '@fontsource/maple-mono/700.css'
 import './custom.css'
 import { highlightSass, highlightPTX } from './sassHighlight'
 import { onMounted, watch } from 'vue'

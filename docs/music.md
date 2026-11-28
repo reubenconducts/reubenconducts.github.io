@@ -1,31 +1,29 @@
 ---
-title: Music
-description: Life as a Conductor
+title: music
+description: life as a conductor
 ---
 
-# Music
+# music
 
-In addition to my work as a kernel researcher, I am a professional orchestral conductor.
+in addition to my work as a kernel researcher, i am a professional orchestral conductor.
 
-- I am the founder and music director of the [Orchestra Book Club](https://www.orchestrabookclub.org)
-- I am the assistant conductor of the [Apollo Ensemble of Boston](https://www.apolloensembleofboston.com)
-- This year, I am music directing the [Lowell House Opera](https://www.lowellhouseopera.com)'s production of _No Exit_, a new opera by Ethan Chaves based on the play by Jean-Paul Sartre.
+- i am the founder and music director of the [orchestra book club](https://www.orchestrabookclub.org)
+- i am the assistant conductor of the [apollo ensemble of boston](https://www.apolloensembleofboston.com)
+- this year, i am again music directing the [lowell house opera](https://www.lowellhouseopera.com), this time in its production of rossini's _The Barber of Seville_. last year i music directed its production of _No Exit_, a new opera by ethan chaves based on the play by jean-paul sartre.
 
-I hold a Master of Music degree in orchestral conducting from the Peabody Conservatory, where I studied with [Marin Alsop](https://www.marinalsop.com/) and Joseph Young.
+i hold a master of music degree in orchestral conducting from the peabody conservatory, where i studied with [marin alsop](https://www.marinalsop.com/) and joseph young.
 
-## Media
+## stuff i like
 
-## Stuff I Like
-
-- Richard Strauss, particularly
+- richard strauss, particularly
     - *Four Last Songs*
     - *Eine Alpensinfonie*
     - *Also Sprach Zarathustra*
-- Arnold Schoenberg (the early works), particularly
+- arnold schoenberg (the early works), particularly
     - *Verklarte Nacht*
     - *Pelleas und Mellisande*
     - *Gurre-Lieder*
-- Grazyna Bacewicz, particularly
+- grazyna bacewicz, particularly
     - Violin Concertos 3, 4, 5, 6, 7
     - *Music for Strings, Trumpets, and Percussion*
     - *Variacje* *(Symphonic Variations)*

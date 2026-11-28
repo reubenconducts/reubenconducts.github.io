@@ -96,42 +96,23 @@ const customElements = [
 ]
 
 export default defineConfig({
-  title: 'Reuben Stern',
-  description: 'Kernel Engineer, Conductor, Mathematician',
+  title: 'reuben stern',
+  description: 'gpu kernel engineer and research scientist at colfax international',
   base: '/',
   appearance: false,
 
   themeConfig: {
+    logo: '/favicon.svg',
     nav: [
-      { text: 'Home', link: '/' },
-      {
-        text: 'Blog',
-        items: [
-          { text: 'All Posts', link: '/archive' },
-          { text: 'Lost in the SASS', link: '/posts/lost-in-the-sass/about-lits' },
-          { text: 'FlexAttention Backward', link: '/posts/flex-bwd' }
-        ]
-      },
-      {
-        text: 'Reference',
-        items: [
-          { text: 'Glossary', link: '/glossary' },
-          { text: 'Resources', link: '/resources' },
-          { text: 'PTX ISA 9.2', link: '/ptx/' }
-        ]
-      },
-      // Open in a new tab so the click does a full page load instead of in-app
-      // SPA navigation — otherwise VitePress would render FlexSSM from its JS
-      // chunk and skip the StatiCrypt password prompt on the static HTML.
-      { text: 'FlexSSM', link: '/flexssm/', target: '_blank', rel: 'noopener' },
-      { text: 'About', link: '/about' },
-      { text: 'Music', link: '/music' },
-      { text: 'Math',  link: '/math'  },
+      { text: 'home', link: '/' },
+      { text: 'about', link: '/about' },
+      { text: 'music', link: '/music' },
+      { text: 'math',  link: '/math'  },
     ],
 
     outline: {
       level: [2, 4],
-      label: 'On this page'
+      label: 'on this page'
     },
 
     sidebar: {
@@ -144,8 +125,8 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'Built with VitePress',
-      copyright: 'Copyright © Reuben Stern'
+      message: 'built with VitePress',
+      copyright: 'copyright © reuben stern'
     }
   },
 
@@ -188,7 +169,9 @@ export default defineConfig({
             const token = tokens[idx]
             const info = token.info.trim().slice(type.length).trim()
             if (token.nesting === 1) {
-              return `<div class="custom-block ${type}"><p class="custom-block-title">${info}</p>\n`
+              // A title that already names the block (e.g. "theorem a") is shown as-is, unnumbered.
+              const named = info.toLowerCase().startsWith(type + ' ')
+              return `<div class="custom-block ${type}${named ? ' named' : ''}"><p class="custom-block-title">${info}</p>\n`
             } else {
               return '</div>\n'
             }
@@ -207,10 +190,13 @@ export default defineConfig({
   },
 
   head: [
-    [
-      'link',
-      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
-    ],
+    // Newsreader (text) and IBM Plex Sans (UI) from Google Fonts; Maple Mono is self-hosted.
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500&display=swap' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     [
       'script',
       {},
