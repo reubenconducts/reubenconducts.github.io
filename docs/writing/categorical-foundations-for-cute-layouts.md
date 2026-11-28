@@ -130,25 +130,25 @@ Let’s recall the definition of layout functions. In order to do so, we must fi
 **Definition**: If $S = (s_1, \ldots, s_m)$ is a tuple of positive integers of size $M$, then the ***colexicographic isomorphism*** is the function
 
 $$
-\mathrm{colex}_S: [0, s_1) \times \cdots \times [0, s_m) \to [0, M)
+\mathsf{colex}_S: [0, s_1) \times \cdots \times [0, s_m) \to [0, M)
 $$
 
 given by
 
 $$
-\mathrm{colex}_S(x_1, \ldots, x_m) = \sum_{i=1}^m x_i \cdot s_1 \cdots s_{i-1}.
+\mathsf{colex}_S(x_1, \ldots, x_m) = \sum_{i=1}^m x_i \cdot s_1 \cdots s_{i-1}.
 $$
 
 The ***inverse colexicographic isomorphism*** is the function
 
 $$
-\mathrm{colex}_S^{-1}: [0, M) \to [0, s_1) \times \cdots \times [0, s_m)
+\mathsf{colex}_S^{-1}: [0, M) \to [0, s_1) \times \cdots \times [0, s_m)
 $$
 
 given by
 
 $$
-\mathrm{colex}_S^{-1}(x) = (x_1, \ldots, x_m)
+\mathsf{colex}_S^{-1}(x) = (x_1, \ldots, x_m)
 $$
 
 where
@@ -190,7 +190,7 @@ $$
 (\ldots, s_i s_{i+1}, \ldots) : (\ldots, d_i, \ldots)
 $$
 
-We denote the resulting layout by $\mathit{coal}(L)$. For example, if
+We denote the resulting layout by $\mathsf{coal}(L)$. For example, if
 
 $$
 L = (2, 2, 5, 5, 5) : (1, 2, 8, 40, 200)
@@ -199,7 +199,7 @@ $$
 then
 
 $$
-\mathit{coal}(L) = (4, 125) : (1, 8).
+\mathsf{coal}(L) = (4, 125) : (1, 8).
 $$
 
 This construction has a direct analogue in the category $\textbf{Tuple}$. If $f$ is a tuple morphism, then we can coalesce $f$ by collapsing parallel arrows, and multiplying the corresponding entries. For example:
@@ -208,15 +208,15 @@ This construction has a direct analogue in the category $\textbf{Tuple}$. If $f$
 
 We prove that the coalesce operation in $\textbf{Tuple}$ is compatible with layout coalesce.
 
-**Theorem:** If $f$ is a tuple morphism, then the layout encoded by $\mathit{coal}(f)$ is
+**Theorem:** If $f$ is a tuple morphism, then the layout encoded by $\mathsf{coal}(f)$ is
 
 $$
-L_{\mathit{coal}(f)} = \mathit{coal}(L_f).
+L_{\mathsf{coal}(f)} = \mathsf{coal}(L_f).
 $$
 
 ### Complement
 
-If $L$ is a layout and $N$ is a positive integer, then $\mathit{comp}(L, N)$ is a sorted, coalesced layout whose concatenation with $L$ is compact. This means that the layout function of the concatenation is an isomorphism onto its image. There is a minimal integer $N$ with respect to which $L$ admits a complement, and in this case, we write $\mathit{comp}(L) = \mathit{comp}(L, N)$. For example, if
+If $L$ is a layout and $N$ is a positive integer, then $\mathsf{comp}(L, N)$ is a sorted, coalesced layout whose concatenation with $L$ is compact. This means that the layout function of the concatenation is an isomorphism onto its image. There is a minimal integer $N$ with respect to which $L$ admits a complement, and in this case, we write $\mathsf{comp}(L) = \mathsf{comp}(L, N)$. For example, if
 
 $$
 L = (2, 2, 2):(1, 6, 60)
@@ -237,12 +237,12 @@ We prove that complements in the category $\textbf{Tuple}$ are compatible with l
 **Theorem:** If $f$ is an injective tuple morphism of standard form, then
 
 $$
-L_{f^c} = \mathit{comp}(L_f).
+L_{f^c} = \mathsf{comp}(L_f).
 $$
 
 ### Composition
 
-If $A$ and $B$ are layouts, then the **composition** $B \circ A$ is a layout such that for any $x \in [0, \mathit{size}(B \circ A))$, we have
+If $A$ and $B$ are layouts, then the **composition** $B \circ A$ is a layout such that for any $x \in [0, \mathsf{size}(B \circ A))$, we have
 
 $$
 \Phi_{B \circ A}(x) = \Phi_B ( \Phi_A(x)).
@@ -250,7 +250,7 @@ $$
 
 There are other properties which uniquely characterize the layout $B \circ A$, and we refer the reader to Definition 2.3.7.1 of the paper for full details. For example, if $A = (2, 2) : (5, 50)$ and $B = (5, 2, 5, 2) : (1, 25, 5, 50)$, then the composition of $A$ and $B$ is $(2, 2) : (25, 50)$.
 
-If $f$ and $g$ are tuple morphisms with $\mathit{codomain}(f) = \mathit{domain}(g)$, then we can compose $f$ and $g$ to form the tuple morphism $g \circ f$. For example, the tuple morphisms
+If $f$ and $g$ are tuple morphisms with $\mathsf{codomain}(f) = \mathsf{domain}(g)$, then we can compose $f$ and $g$ to form the tuple morphism $g \circ f$. For example, the tuple morphisms
 
 <img src="/images/categorical-cute-layouts/06-composable-tuple-mors.webp" alt="" width="580" height="227" loading="lazy" decoding="async">
 
@@ -385,19 +385,19 @@ The category $\textbf{Nest}$ supports analogues of many important layout operati
 1.  We define a coalesce operation $coal(f)$ on nested tuple morphisms, which is compatible with layout coalesce, in that
 
 $$
-L_{\mathit{coal}(f)} = \mathit{coal}(L_f).
+L_{\mathsf{coal}(f)} = \mathsf{coal}(L_f).
 $$
 
 2.  We define a complement operation $f^c$ on nested tuple morphisms, which is compatible with layout complements in that if $f$ is an injective nested tuple morphism of standard form, then
 
 $$
-L_{f^c} = \mathit{comp}(L_f)
+L_{f^c} = \mathsf{comp}(L_f)
 $$
 
 3.  We define a notion of *divisibility* of nested tuple morphisms, and a logical division operation $f \oslash g$ when $g$ divides $f$. This operation is compatible with logical division of layouts, in that
 
 $$
-\mathit{coal}(L_{f \oslash g}) = \mathit{coal}(L_f \oslash L_g).
+\mathsf{coal}(L_{f \oslash g}) = \mathsf{coal}(L_f \oslash L_g).
 $$
 
 4.  We define a notion of *product admissibility* for nested tuple morphisms, and a logical product operation $f \otimes g$ when $f$ and $g$ are product admissible. This operation is compatible with logical products of layouts, in that
@@ -468,7 +468,7 @@ Finally, we denote the resulting category of spans as $\textbf{Span}(\textbf{Tup
 
 where, following standard notation for span diagrams, we have now drawn the left grouping to have backwards-pointing arrows.
 
-By definition, $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ contains $\textbf{Tuple}$ and $\textbf{Ref}^{\mathrm{op}}$ as subcategories. We can then extend the realization functor from $\textbf{Tuple}$ to $\textbf{FinSet}$ over $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ so that refinements are sent to *inverse* colexicographic isomorphisms. Conceptually, this provides an alternative viewpoint on a category of nested tuples since, in contrast to $\textbf{Nest}$, the *objects* of the category $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ are flat tuples, but morphisms are nested; this is concordant with viewing a layout as defining a map valued on the depth 1 reduction of its shape.
+By definition, $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ contains $\textbf{Tuple}$ and $\textbf{Ref}^{\mathsf{op}}$ as subcategories. We can then extend the realization functor from $\textbf{Tuple}$ to $\textbf{FinSet}$ over $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ so that refinements are sent to *inverse* colexicographic isomorphisms. Conceptually, this provides an alternative viewpoint on a category of nested tuples since, in contrast to $\textbf{Nest}$, the *objects* of the category $\textbf{Span}(\textbf{Tuple}, \textbf{Ref})$ are flat tuples, but morphisms are nested; this is concordant with viewing a layout as defining a map valued on the depth 1 reduction of its shape.
 
 ## Revision History
 
