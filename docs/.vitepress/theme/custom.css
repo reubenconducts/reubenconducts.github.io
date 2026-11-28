@@ -175,6 +175,24 @@
 .custom-block.corollary   { --block-label: "corollary";   border-color: #a89cc7; background-color: #faf8f5; }
 .custom-block.example     { --block-label: "example";     border-color: #7ab88b; background-color: #f3f9f5; }
 
+/* Statement boxes read at the same size as the surrounding text, rather than
+   VitePress's smaller callout size (14px text, 24px lines, smaller code). */
+.vp-doc :is(.custom-block.definition, .custom-block.theorem, .custom-block.lemma,
+            .custom-block.proposition, .custom-block.corollary, .custom-block.example) {
+  font-size: inherit;
+  line-height: 28px;
+}
+
+.vp-doc :is(.custom-block.definition, .custom-block.theorem, .custom-block.lemma,
+            .custom-block.proposition, .custom-block.corollary, .custom-block.example) p {
+  line-height: 28px;
+}
+
+.vp-doc :is(.custom-block.definition, .custom-block.theorem, .custom-block.lemma,
+            .custom-block.proposition, .custom-block.corollary, .custom-block.example) code {
+  font-size: var(--vp-code-font-size);
+}
+
 /* Named blocks ("::: theorem theorem a") show their own label, unnumbered */
 .custom-block.named {
   counter-increment: none;
