@@ -42,7 +42,8 @@ $$
 s : d \preceq s^{\prime} : d^{\prime} \: \text{ if and only if } \: d < d^{\prime} \: \text{ or } \: d = d^{\prime} \text{ and } s \leq s^{\prime}.
 $$
 
-**Definition:** We say that a flat layout
+::: definition Definition
+We say that a flat layout
 
 $$
 L = (s_1, \ldots, s_m) : (d_1, \ldots, d_m)
@@ -53,6 +54,7 @@ is ***tractable*** if for all pairs of integers $1 \leq i, j \leq m,$ the follow
 $$
 \text{if } s_i : d_ i \preceq s_j : d_j \text{ and } d_i, d_j \neq 0, \text{ then } s_i d_i \text{ divides } d_j.
 $$
+:::
 
 If $L$ is tractable, then $L$ can be encoded by a **diagram.** For example,
 
@@ -64,7 +66,8 @@ The shape of the encoded layout is the tuple on the left, and the stride of the 
 
 These diagrams are visual depictions of **morphisms** in a category $\textbf{Tuple}$:
 
-**Definition:** Let $\textbf{Tuple}$ denote the category in which
+::: definition Definition
+Let $\textbf{Tuple}$ denote the category in which
 
 1.  an object is a tuple $(s_1, \ldots, s_m)$ of positive integers, and
 2.  a morphism $f : (s_1, \ldots, s_m) \to (t_1, \ldots, t_n)$ is specified by a map of finite pointed sets
@@ -80,10 +83,12 @@ subject to the conditions
 3.  if $\alpha(i) = j \neq *$, then $s_i = t_j$.
 
 We say such a morphism $f$ lies over $\alpha$, and refer to $f$ as a ***tuple morphism***.
+:::
 
 Each of the previously depicted diagrams was obtained from a tuple morphism $f$ by depicting the domain $(s_1, \ldots, s_m)$ and codomain $(t_1, \ldots, t_n)$ of $f$ vertically, and drawing an arrow from $s_i$ to $t_j$ if $\alpha(i) = j$. We can now give a precise definition of the layout encoded by a tuple morphism.
 
-**Definition:** If $f$ is a tuple morphism, then the ***layout encoded by*** $f$ is the layout
+::: definition Definition
+If $f$ is a tuple morphism, then the ***layout encoded by*** $f$ is the layout
 
 $$
 L_f = (s_1, \ldots, s_m) : (d_1, \ldots, d_m)
@@ -94,6 +99,7 @@ whose shape is the domain of $f$, and whose stride is given by
 $$
 d_i = \begin{cases} t_1 \cdots t_{j-1} & \text{if } \alpha(i) = j \\ 0 & \text{if } \alpha(i) = *. \end{cases}
 $$
+:::
 
 An important subtlety is that there are many different tuple morphisms which encode the same layout. For example, each of the tuple morphisms
 
@@ -113,7 +119,9 @@ $$
 
 on the layout side and morphism side, respectively, then we can prove the following correspondence theorem.
 
-**Theorem:** There is a one-to-one correspondence between **non-degenerate tractable flat layouts** and **non-degenerate tuple morphisms of standard form**.
+::: theorem Theorem
+There is a one-to-one correspondence between **non-degenerate tractable flat layouts** and **non-degenerate tuple morphisms of standard form**.
+:::
 
 If $L$ is a non-degenerate tractable layout, we write $f_L$ for the tuple morphism corresponding to $L$, and refer to $f_L$ as the **standard representation** of $L$.
 
@@ -127,7 +135,8 @@ $$
 
 Let’s recall the definition of layout functions. In order to do so, we must first recall the definition of **colexicographic isomorphisms** and their inverses. It will be convenient to use the notation $[0, N) = \{ 0, 1, \ldots, N – 1 \}$.
 
-**Definition**: If $S = (s_1, \ldots, s_m)$ is a tuple of positive integers of size $M$, then the ***colexicographic isomorphism*** is the function
+::: definition Definition
+If $S = (s_1, \ldots, s_m)$ is a tuple of positive integers of size $M$, then the ***colexicographic isomorphism*** is the function
 
 $$
 \mathsf{colex}_S: [0, s_1) \times \cdots \times [0, s_m) \to [0, M)
@@ -156,10 +165,12 @@ where
 $$
 x_i = \lfloor x / (s_1 \cdots s_{i-1} ) \rfloor \: \mod s_1 \cdots s_i.
 $$
+:::
 
 When $L$ is tractable, we can recover its layout function by means of a **realization functor** from $\textbf{Tuple}$ to the category of finite sets.
 
-**Theorem:** There is a functor
+::: theorem Theorem
+There is a functor
 
 $$
 | \cdot | : \textbf{Tuple} \to \textbf{FinSet},
@@ -169,6 +180,7 @@ which we call *realization*, satisfying the following properties:
 
 1.  If $S$ is a tuple of size $M$, then $|S| = [0, M)$.
 2.  If $S$ and $T$ are tuples of size $M$ and $N$, respectively, and $f: S \to T$ is a tuple morphism, then its realization $|f|: [0, M) \to [0, N) \subset \mathbb{Z}$ is the layout function of $L_f$.
+:::
 
 In particular, this result provides an easy proof that the composition of tuple morphisms is compatible with composition of layouts, which we will discuss below.
 
@@ -208,11 +220,13 @@ This construction has a direct analogue in the category $\textbf{Tuple}$. If $f$
 
 We prove that the coalesce operation in $\textbf{Tuple}$ is compatible with layout coalesce.
 
-**Theorem:** If $f$ is a tuple morphism, then the layout encoded by $\mathsf{coal}(f)$ is
+::: theorem Theorem
+If $f$ is a tuple morphism, then the layout encoded by $\mathsf{coal}(f)$ is
 
 $$
 L_{\mathsf{coal}(f)} = \mathsf{coal}(L_f).
 $$
+:::
 
 ### Complement
 
@@ -234,11 +248,13 @@ Again, there is an analogue of complements in the category $\textbf{Tuple}$. We 
 
 We prove that complements in the category $\textbf{Tuple}$ are compatible with layout complements.
 
-**Theorem:** If $f$ is an injective tuple morphism of standard form, then
+::: theorem Theorem
+If $f$ is an injective tuple morphism of standard form, then
 
 $$
 L_{f^c} = \mathsf{comp}(L_f).
 $$
+:::
 
 ### Composition
 
@@ -260,11 +276,13 @@ are composable, and their composite is as depicted below.
 
 We prove that composition in the category $\textbf{Tuple}$ is compatible with layout composition.
 
-**Theorem:** If $f$ and $g$ are composable tuple morphisms, then
+::: theorem Theorem
+If $f$ and $g$ are composable tuple morphisms, then
 
 $$
 L_{g \circ f} = L_g \circ L_f.
 $$
+:::
 
 This theorem provides a tool for computing the composition of flat, tractable layouts $A$ and $B$. Namely, we can take the standard representations $f = f_A$ and $g = f_B$ of $A$ and $B$, and if these morphisms happen to be composable, we can obtain the composite of $A$ and $B$ via the formula
 
@@ -308,7 +326,9 @@ $$
 
 as the ***flattening*** of $L$. Much of our story about flat layouts may be easily ported to the nested case.
 
-**Definition:** We say a layout $L$ is ***tractable*** if its flattening $L^\flat$ is tractable.
+::: definition Definition
+We say a layout $L$ is ***tractable*** if its flattening $L^\flat$ is tractable.
+:::
 
 Again, if $L$ is tractable, then $L$ can be encoded by a **diagram.** For example,
 
@@ -318,7 +338,8 @@ Again, if $L$ is tractable, then $L$ can be encoded by a **diagram.** For exampl
 
 These diagrams represent morphisms in a category $\textbf{Nest}$.
 
-**Definition:** Let $\textbf{Nest}$ denote the category in which
+::: definition Definition
+Let $\textbf{Nest}$ denote the category in which
 
 1.  an object is a nested tuple $(s_1, \ldots, s_m)_P$ of positive integers, and
 2.  a morphism $f : (s_1, \ldots, s_m)_P \to (t_1, \ldots, t_n)_Q$ is specified by a map of finite pointed sets
@@ -334,8 +355,10 @@ satisfying the same conditions above as for a tuple morphism, namely:
 3.  if $\alpha(i) = j \neq *$, then $s_i = t_j$.
 
 We say such a morphism $f$ lies over $\alpha$, and refer to $f$ as a ***nested tuple morphism.***
+:::
 
-**Definition:** If $f$ is a nested tuple morphism, then the ***layout encoded by*** $f$ is the layout
+::: definition Definition
+If $f$ is a nested tuple morphism, then the ***layout encoded by*** $f$ is the layout
 
 $$
 L_f = (s_1, \ldots, s_m)_P : (d_1, \ldots, d_m)_P
@@ -348,8 +371,11 @@ d_i = \begin{cases} t_1 \cdots t_{j-1} & \text{if } \alpha(i) = j \\ 0 & \text{i
 $$
 
 We can define **standard form** and **non-degeneracy** in the nested case, and we again have a correspondence theorem.
+:::
 
-**Theorem:** There is a one-to-one correspondence between **non-degenerate tractable layouts** and **non-degenerate nested tuple morphisms of standard form**.
+::: theorem Theorem
+There is a one-to-one correspondence between **non-degenerate tractable layouts** and **non-degenerate nested tuple morphisms of standard form**.
+:::
 
 We can compare the categories $\textbf{Nest}$ and $\textbf{Tuple}$ through the flattening functor
 
@@ -365,24 +391,27 @@ $$
 
 defined on $\textbf{Nest}$, such that it enjoys the same properties as before.
 
-**Theorem:** The realization functor from $\textbf{Nest}$ to $\textbf{FinSet}$ satisfies the following properties:
+::: theorem Theorem
+The realization functor from $\textbf{Nest}$ to $\textbf{FinSet}$ satisfies the following properties:
 
 1.  If $S$ is a nested tuple of size $M$, then $|S| = [0, M)$.
 2.  If $S$ and $T$ are nested tuples of size $M$ and $N$, respectively, and $f : S \to T$ is a tuple morphism, then the realization $|f| : [0, M) \to [0, N) \subset \mathbf{Z}$ is the layout function of $L_f$.
+:::
 
 In particular, this theorem leads to an easy proof of the following result:
 
-**Theorem:** If $f$ and $g$ are composable nested tuple morphisms, then
+::: theorem Theorem
+If $f$ and $g$ are composable nested tuple morphisms, then
 
 $$
 L_{g \circ f} = L_g \circ L_f
 $$
+:::
 
 The category $\textbf{Nest}$ supports analogues of many important layout operations such as coalesce, complement, logical division, and logical product. We summarize these operations and their compatibility with the corresponding layout operations below.
 
-**Theorem:**
-
-1.  We define a coalesce operation $coal(f)$ on nested tuple morphisms, which is compatible with layout coalesce, in that
+::: theorem Theorem
+1.  We define a coalesce operation $\mathsf{coal}(f)$ on nested tuple morphisms, which is compatible with layout coalesce, in that
 
 $$
 L_{\mathsf{coal}(f)} = \mathsf{coal}(L_f).
@@ -405,6 +434,7 @@ $$
 $$
 L_{f \otimes g} = L_f \otimes L_g.
 $$
+:::
 
 ## The composition algorithm
 

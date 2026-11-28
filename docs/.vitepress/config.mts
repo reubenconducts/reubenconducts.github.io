@@ -169,8 +169,9 @@ export default defineConfig({
             const token = tokens[idx]
             const info = token.info.trim().slice(type.length).trim()
             if (token.nesting === 1) {
-              // A title that already names the block (e.g. "theorem a") is shown as-is, unnumbered.
-              const named = info.toLowerCase().startsWith(type + ' ')
+              // A title that already names the block ("Theorem", "theorem a") is shown as-is, unnumbered.
+              const title = info.toLowerCase()
+              const named = title === type || title.startsWith(type + ' ')
               return `<div class="custom-block ${type}${named ? ' named' : ''}"><p class="custom-block-title">${info}</p>\n`
             } else {
               return '</div>\n'
